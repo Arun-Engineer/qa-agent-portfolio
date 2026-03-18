@@ -1,0 +1,12 @@
+# OS / editor junk
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# secrets / env
+.env
+.env.*
+*.pem
+*.key
+secrets*

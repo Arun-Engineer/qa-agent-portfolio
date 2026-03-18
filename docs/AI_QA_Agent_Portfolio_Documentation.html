@@ -1,0 +1,521 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>AI QA Agent — Architecture & Evaluation Overview (Portfolio)</title>
+<style> :root{ --bg:#0b0f14; --panel:#0f1620; --text:#e8eef6; --muted:#a9b6c6; --border:#XXXXX; --accent:#66a6ff; --codebg:#0b1220; } body{ margin:0; font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Noto Sans", "Helvetica Neue", sans-serif; background:var(--bg); color:var(--text); line-height:1.55;} a{ color:var(--accent); text-decoration:none; } a:hover{ text-decoration:underline; } .wrap{ max-width: 1080px; margin: 0 auto; padding: 28px 18px 60px; } .topbar{ display:flex; gap:12px; align-items:flex-start; justify-content:space-between; margin-bottom:22px; } .title h1{ margin:0 0 6px; font-size: 28px; letter-spacing: .2px; } .title .meta{ color:var(--muted); font-size: 13px; } .card{ background: linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.02)); border:1px solid var(--border); border-radius:14px; padding:16px; box-shadow: 0 10px 30px rgba(0,0,0,.22); } .content{ background: rgba(255,255,255,.02); border:1px solid var(--border); border-radius:14px; padding: 18px; } h1{ font-size: 22px; margin: 22px 0 10px; } h2{ font-size: 18px; margin: 18px 0 8px; } h3{ font-size: 15px; margin: 14px 0 6px; color: #dbe7ff; } p{ margin: 8px 0; color: var(--text); } blockquote{ margin: 12px 0; padding: 10px 12px; border-left: 4px solid var(--accent); background: rgba(102,166,255,.08); border-radius:10px; color: var(--text); } hr{ border:0; border-top:1px solid var(--border); margin: 18px 0; } ul{ margin: 8px 0 12px 22px; } li{ margin: 6px 0; } code{ font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace; background: rgba(255,255,255,.06); padding: 1px 6px; border-radius: 6px; border: 1px solid rgba(255,255,255,.08); } pre{ background: var(--codebg); border:1px solid rgba(255,255,255,.10); border-radius: 12px; padding: 12px 12px; overflow:auto; color:#d6e3ff; } pre code{ background: transparent; border:0; padding:0; } table{ border-collapse: collapse; width: 100%; margin: 12px 0; overflow:hidden; border-radius: 12px; } th, td{ border:1px solid var(--border); padding: 10px 10px; vertical-align: top; } th{ background: rgba(255,255,255,.06); font-weight: 650; } tr:nth-child(even) td{ background: rgba(255,255,255,.02); } .diagram{ margin: 14px 0 18px; } .diagram .imgwrap{ border:1px solid var(--border); border-radius: 14px; background: rgba(255,255,255,.02); overflow:auto; padding: 10px; } .diagram img{ display:block; max-width:none; height:auto; } .diagram details{ margin-top: 10px; } .diagram summary{ cursor:pointer; color: var(--muted); } .toc{ font-size: 13px; color: var(--muted); } .toc a{ color: var(--muted); } .toc a:hover{ color: var(--accent); } .toc ul{ margin: 6px 0 0 18px; } .pill{ display:inline-block; padding: 5px 10px; border-radius: 999px; border:1px solid var(--border); background: rgba(255,255,255,.03); color: var(--muted); font-size: 12px; } .footer{ margin-top: 26px; color: var(--muted); font-size: 12px; }
+</style>
+</head>
+<body>
+<div class="wrap"> <div class="topbar"> <div class="title"> <h1>AI QA Agent — Architecture & Evaluation Overview (Portfolio)</h1> <div class="meta">Version 5.0 • February 2026 • <span class="pill">Portfolio Edition</span></div> </div> </div> <div class="card toc"> <div><strong>Quick jump</strong></div> <div id="toc"></div> </div> <div class="content" id="doc">
+<h1 id="autonomous-ai-qa-agent-complete-technical-documentation">🤖 AI QA Agent — Architecture & Evaluation Overview (Portfolio)</h1>
+<blockquote><strong>Version 5.0 | February 2026</strong> <strong>AI QA Workflow & Evaluation Documentation (Portfolio)</strong> <strong>Portfolio Edition</strong></blockquote>
+<hr/>
+<h2 id="platform-statistics">Platform Statistics</h2>
+<table>
+<thead><tr><th>Metric</th><th>Value</th></tr></thead>
+<tbody>
+<tr><td>Architecture Layers</td><td><strong>16</strong></td></tr>
+<tr><td>Total Components</td><td><strong>120+</strong></td></tr>
+<tr><td>Cognitive Agents</td><td><strong>15 specialized + bug awareness system</strong></td></tr>
+<tr><td>Supported Platforms</td><td><strong>Web + M-Site + Android + iOS</strong></td></tr>
+<tr><td>Use Cases Covered</td><td><strong>16 (extensible via plugins)</strong></td></tr>
+<tr><td>Integrations</td><td><strong>30+ via MCP + Plugins</strong></td></tr>
+<tr><td>Bug Awareness</td><td><strong>6-layer cross-bug detection</strong></td></tr>
+<tr><td>Environments</td><td><strong>SIT / UAT / PROD (isolated)</strong></td></tr>
+<tr><td>Concurrent Users</td><td><strong>Unlimited (session-isolated)</strong></td></tr>
+<tr><td>Learning System</td><td><strong>Triple-store (Vector + Graph + SQL)</strong></td></tr>
+</tbody></table>
+<hr/>
+<h1 id="table-of-contents">Table of Contents</h1>
+<ul>
+<li>[1. Executive Overview](#1-executive-overview)</li>
+<li>[2. System Architecture](#2-system-architecture)</li>
+<li>[3. Architecture Flow Diagrams](#3-architecture-flow-diagrams)</li>
+<li>[4. All 16 Use Cases](#4-all-16-use-cases)</li>
+<li>[5. Cognitive Agents Deep Dive](#5-cognitive-agents-deep-dive)</li>
+<li>[6. Security &amp; Governance](#6-security--governance)</li>
+<li>[7. Deployment &amp; Roadmap](#7-deployment--roadmap)</li>
+<li>[8. API &amp; Integration Reference](#8-api--integration-reference)</li>
+<li>[9. Glossary &amp; FAQ](#9-glossary--faq)</li>
+</ul>
+<hr/>
+<h1 id="1-executive-overview">1. Executive Overview</h1>
+<h2 id="11-mission-vision">1.1 Mission &amp; Vision</h2>
+<p>The AI QA Agent is an enterprise-grade, fully autonomous Quality Assurance platform that replaces manual testing workflows with intelligent, self-learning AI agents. It discovers, tests, triages, heals, reports, and learns — continuously — with zero human intervention for routine tasks and human-in-the-loop for critical decisions.</p>
+<p>Unlike traditional test automation frameworks (Selenium, Cypress, Playwright scripts), this agent doesn&#x27;t require pre-written test scripts, page objects, or configuration files. Given just a URL and credentials, it autonomously discovers the application, generates tests, executes them across platforms, triages failures, files bugs, and evolves its own test cases over time.</p>
+<h2 id="12-key-differentiators">1.2 Key Differentiators</h2>
+<table>
+<thead><tr><th>#</th><th>Capability</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td>1</td><td><strong>Zero-Knowledge Testing</strong></td><td>Provide URL + credentials. Agent discovers everything else.</td></tr>
+<tr><td>2</td><td><strong>Multi-Platform</strong></td><td>Web, M-Site, Native App (Android+iOS) from single command.</td></tr>
+<tr><td>3</td><td><strong>Self-Healing</strong></td><td>Broken selectors and stale assertions auto-repaired with PR generation.</td></tr>
+<tr><td>4</td><td><strong>Self-Evolving</strong></td><td>Test cases auto-update when app changes. New features get coverage automatically.</td></tr>
+<tr><td>5</td><td><strong>Multi-Tenant</strong></td><td>Isolated concurrent execution across SIT/UAT/PROD with safety guardrails.</td></tr>
+<tr><td>6</td><td><strong>Email-Driven RCA</strong></td><td>Ingests failure emails, performs root cause analysis, delivers solutions.</td></tr>
+<tr><td>7</td><td><strong>Deep System Access</strong></td><td>Correlates UI + API + DB + Logs for trilateral consistency validation.</td></tr>
+<tr><td>8</td><td><strong>Universal Integration</strong></td><td>Any bug tracker, file system, comms tool via MCP protocol.</td></tr>
+<tr><td>9</td><td><strong>ADO/Jira Ticket Intelligence</strong></td><td>Reads ACs, discussions, descoping decisions. Auto-adapts test scope.</td></tr>
+<tr><td>10</td><td><strong>Cross-Bug Awareness</strong></td><td>Matches failures to known bugs. Avoids duplicates. Auto-retests on fix.</td></tr>
+<tr><td>11</td><td><strong>Analytics &amp; Banner Audit</strong></td><td>Validates GA4/Segment events and banner/ad content across every page.</td></tr>
+<tr><td>12</td><td><strong>Custom Dashboards</strong></td><td>Generates interactive dashboards from natural language on demand.</td></tr>
+</tbody></table>
+<h2 id="13-what-this-platform-replaces">1.3 What This Platform Replaces</h2>
+<table>
+<thead><tr><th>Traditional Tool</th><th>AI QA Agent Replacement</th></tr></thead>
+<tbody>
+<tr><td>Selenium / Cypress (manual scripting)</td><td>Autonomous test generation + self-healing execution</td></tr>
+<tr><td>TestRail / Zephyr</td><td>Living test case sheets that auto-evolve</td></tr>
+<tr><td>BrowserStack (manual cross-browser)</td><td>Automated cross-platform parity testing</td></tr>
+<tr><td>GA Debugger / Segment Debugger</td><td>Automated event validation across every page</td></tr>
+<tr><td>Manual RCA meetings</td><td>Email-driven auto-RCA with solution reports</td></tr>
+<tr><td>Grafana dashboards (manual setup)</td><td>NL-generated custom dashboards on demand</td></tr>
+<tr><td>QA Engineers for regression</td><td>Autonomous regression from Excel workbooks</td></tr>
+<tr><td>Manual bug filing &amp; triage</td><td>Auto-triage + cross-bug awareness + auto-file</td></tr>
+</tbody></table>
+<hr/>
+<h1 id="2-system-architecture">2. System Architecture</h1>
+<h2 id="21-master-architecture-16-layer-overview">2.1 Master Architecture — 16-Layer Overview</h2>
+<div class="diagram">
+<div class="imgwrap"><div class="diagram-placeholder">[Diagram removed in public portfolio version — available on request]</div></div>
+<details><summary>Show Mermaid source</summary>
+<pre><code>graph TB subgraph L1[&quot;👤 Layer 1: Multi-Stakeholder Interface&quot;] A1[&quot;Web Dashboard&quot;] A2[&quot;CLI / SDK&quot;] A3[&quot;Slack/Teams Bot&quot;] A4[&quot;Email Monitor&quot;] A5[&quot;API Gateway&quot;] A6[&quot;Dashboard Builder&quot;] end subgraph L2[&quot;🪝 Layer 2: Omni-Channel Ingestion&quot;] B1[&quot;CI/CD Webhooks&quot;] B2[&quot;Ticket Watchers&quot;] B3[&quot;Email Parser&quot;] B4[&quot;Cron / PR Diff&quot;] B5[&quot;Bug Board Sync ✨NEW&quot;] end subgraph L3[&quot;👥 Layer 3: Session Manager&quot;] C1[&quot;Session Isolation&quot;] C2[&quot;Env Registry&quot;] C3[&quot;Credential Vault&quot;] C4[&quot;PROD Safety&quot;] end subgraph L4[&quot;🌐 Layer 4: Discovery Engine&quot;] D1[&quot;Site Crawler&quot;] D2[&quot;Page Classifier&quot;] D3[&quot;API Mapper&quot;] D4[&quot;Auth Handler&quot;] end subgraph L5[&quot;📱 Layer 5: Cross-Platform Engine&quot;] E1[&quot;Playwright Desktop&quot;] E2[&quot;Playwright Mobile&quot;] E3[&quot;Appium Native&quot;] E4[&quot;Parity Detector&quot;] end subgraph L6[&quot;👁️ Layer 6: Perception &amp; Context&quot;] F1[&quot;Spec / Ticket Parser&quot;] F2[&quot;ADO Discussion Analyzer ✨NEW&quot;] F3[&quot;Figma / PRD Parser ✨NEW&quot;] F4[&quot;Event / Banner Spec&quot;] end subgraph L7[&quot;📍 Layer 7: Geo &amp; Product Integrity&quot;] G1[&quot;Pincode Manager&quot;] G2[&quot;Product Auditor&quot;] G3[&quot;Surface Coverage&quot;] end subgraph L8[&quot;📊 Layer 8: Analytics &amp; Visual Audit&quot;] H1[&quot;Event Interceptor&quot;] H2[&quot;Event Validator&quot;] H3[&quot;Banner Validator&quot;] end subgraph L9[&quot;🧠 Layer 9: Cognitive — 15 Agents&quot;] I1[&quot;Orchestrator&quot;] I2[&quot;Strategy / TestGen&quot;] I3[&quot;Triage / Self-Heal&quot;] I4[&quot;RCA / Bug Report&quot;] I5[&quot;Scope Intelligence ✨NEW&quot;] I6[&quot;Bug Matcher ✨NEW&quot;] end subgraph L10[&quot;📝 Layer 10: Test Case Generation&quot;] J1[&quot;Feature Discovery&quot;] J2[&quot;Interaction Mapper&quot;] J3[&quot;Multi-Format Export&quot;] end subgraph L11[&quot;🔍 Layer 11: Deep System Access&quot;] K1[&quot;DB Connector Hub&quot;] K2[&quot;CDP Network&quot;] K3[&quot;Log Aggregator&quot;] end subgraph L12[&quot;⚡ Layer 12: Execution Engine&quot;] M1[&quot;Playwright Runner&quot;] M2[&quot;Appium Runner&quot;] M3[&quot;API / Perf Runner&quot;] end subgraph L13[&quot;🗄️ Layer 13: Triple-Store Memory&quot;] N1[&quot;Vector Store&quot;] N2[&quot;Graph KB&quot;] N3[&quot;SQL Store&quot;] N4[&quot;Bug Registry ✨NEW&quot;] end subgraph L14[&quot;🔌 Layer 14: Universal Integration Hub&quot;] O1[&quot;Bug Trackers&quot;] O2[&quot;File Systems&quot;] O3[&quot;Comms / CI/CD&quot;] O4[&quot;Plugin Marketplace&quot;] end subgraph L15[&quot;📈 Layer 15: Dashboard &amp; Reporting&quot;] P1[&quot;Custom Dashboards&quot;] P2[&quot;Release Gate API&quot;] P3[&quot;Human Feedback&quot;] end subgraph L16[&quot;🛡️ Layer 16: Guardrails &amp; Governance&quot;] Q1[&quot;Policy Engine&quot;] Q2[&quot;Cost Limiter&quot;] Q3[&quot;Audit Trail&quot;] Q4[&quot;PII Redactor&quot;] end L1 --&gt; L2 --&gt; L3 --&gt; L4 L4 --&gt; L5 --&gt; L6 L6 --&gt; L7 --&gt; L9 L6 --&gt; L8 --&gt; L9 L9 --&gt; L10 &amp; L11 &amp; L12 L11 --&gt; L12 --&gt; L13 L13 --&gt; L9 L9 --&gt; L14 --&gt; L15 L16 --&gt; L9 &amp; L12 P3 --&gt; L9</code></pre></details>
+</div>
+<h2 id="22-all-16-layers-summary">2.2 All 16 Layers — Summary</h2>
+<table>
+<thead><tr><th>Layer</th><th>Purpose</th><th>Components</th><th>Count</th></tr></thead>
+<tbody>
+<tr><td>1: Interface</td><td>User entry points</td><td>Dashboard, CLI, Slack Bot, Email, API, Dashboard Builder</td><td>6</td></tr>
+<tr><td>2: Ingestion</td><td>Trigger normalization</td><td>CI/CD, Tickets, Email, Cron, PR Diff, Monitoring, Workbook, <strong>Bug Board Sync</strong></td><td>8</td></tr>
+<tr><td>3: Session Mgr</td><td>Multi-tenant isolation</td><td>SessionContext, Env Registry, Creds, Queues, PROD Safety, RBAC</td><td>7</td></tr>
+<tr><td>4: Discovery</td><td>Zero-knowledge crawl</td><td>Crawler, Page Classifier, Component Fingerprinter, API Mapper, Auth</td><td>5</td></tr>
+<tr><td>5: Cross-Platform</td><td>Web+M-Site+App</td><td>Playwright Desktop/Mobile, Appium, Parity Detector, Gestures</td><td>5</td></tr>
+<tr><td>6: Perception</td><td>Context assembly</td><td>Spec Parser, Code Analyzer, Visual Comparator, <strong>ADO Discussion</strong>, <strong>Figma/PRD</strong></td><td>8</td></tr>
+<tr><td>7: Geo &amp; Product</td><td>Location + integrity</td><td>Pincode, Serviceability, Vertical Scanner, Product Auditor, Surface Coverage</td><td>5</td></tr>
+<tr><td>8: Analytics</td><td>Events + banners</td><td>Event Interceptor/Validator, Funnel, Banner Discovery/Validator</td><td>5</td></tr>
+<tr><td>9: Cognitive</td><td>15 AI agents</td><td>Orchestrator, Strategy, TestGen, Triage, Heal, Explore, RCA, Curator, Bug, Workbook, Event, Banner, Parity, TC Author, Dashboard + <strong>Scope Intel, Bug Matcher</strong></td><td>17</td></tr>
+<tr><td>10: TC Gen</td><td>Test case docs</td><td>Feature Discovery, QA Heuristics, Interaction Mapper, Risk Analyzer, Exporter</td><td>5</td></tr>
+<tr><td>11: Deep Access</td><td>DB+Network+Logs</td><td>DB Hub, CDP, Console, Log Aggregator, Trace Correlator, Perf Profiler</td><td>6</td></tr>
+<tr><td>12: Execution</td><td>Test runners</td><td>Playwright, Appium, Pytest, k6, Data Factory, Env Manager, Artifacts</td><td>7</td></tr>
+<tr><td>13: Memory</td><td>Triple-store learning</td><td>Vector, Graph, SQL, RCA Library, Heal Playbook, Event Catalog, <strong>Bug Registry</strong></td><td>8</td></tr>
+<tr><td>14: Integration</td><td>Universal connectors</td><td>Bug Trackers, Files, Comms, CI/CD, Monitoring, Devices, Plugins</td><td>8</td></tr>
+<tr><td>15: Reporting</td><td>Dashboards &amp; reports</td><td>Dashboard Gen, PDF, Release Gate, Feedback, Slack, Scheduled</td><td>7</td></tr>
+<tr><td>16: Guardrails</td><td>Safety &amp; compliance</td><td>Policy, PROD RO, Approval, Cost, Audit, Drift, PII, Query Sandbox</td><td>9</td></tr>
+</tbody></table>
+<h2 id="23-data-flow">2.3 Data Flow</h2>
+<p>PRIMARY FLOW (Top → Bottom): Trigger → Ingestion → Session Mgr → Discovery → Cross-Platform → Perception → Geo/Product + Analytics → Cognitive (15 Agents) → TC Gen + Deep Access + Execution → Memory → Integration Hub → Reporting</p>
+<p>FEEDBACK LOOPS (Bottom → Top):</p>
+<ul>
+<li>Memory → Cognitive (historical patterns)</li>
+<li>Human Feedback → Cognitive (validations)</li>
+<li>Bug Registry → Cognitive (known bugs) ← NEW v5</li>
+<li>Guardrails → Cognitive + Execution (policy)</li>
+<li>ADO Discussion → Scope Intelligence ← NEW v5</li>
+<li>Bug Fix Events → Auto-Retest Engine ← NEW v5</li>
+</ul>
+<h2 id="24-technology-stack">2.4 Technology Stack</h2>
+<table>
+<thead><tr><th>Category</th><th>Technology</th><th>Purpose</th></tr></thead>
+<tbody>
+<tr><td>Primary LLM</td><td>Claude Sonnet 4</td><td>Reasoning, test gen, triage, RCA, scope analysis</td></tr>
+<tr><td>Fast LLM</td><td>Claude Haiku 4.5</td><td>Classification, matching, summaries</td></tr>
+<tr><td>Agent Framework</td><td>LangGraph + Temporal.io</td><td>Multi-agent DAG + durable workflows</td></tr>
+<tr><td>Web Testing</td><td>Playwright (TypeScript)</td><td>Multi-browser + mobile emulation</td></tr>
+<tr><td>App Testing</td><td>Appium 2.0 + BrowserStack</td><td>Native Android + iOS real devices</td></tr>
+<tr><td>API Testing</td><td>Pytest + HTTPX</td><td>REST/GraphQL/gRPC async</td></tr>
+<tr><td>SQL Database</td><td>PostgreSQL</td><td>Runs, results, audit, bug registry</td></tr>
+<tr><td>Vector Store</td><td>Qdrant</td><td>Failure patterns, bug embeddings</td></tr>
+<tr><td>Graph Database</td><td>Neo4j</td><td>Relationships, blast radius, bug impact</td></tr>
+<tr><td>Queue/Cache</td><td>Redis + Kafka</td><td>Task queues, events, real-time state</td></tr>
+<tr><td>Containers</td><td>Kubernetes</td><td>Scalable runners, agent workers</td></tr>
+<tr><td>Integrations</td><td>MCP Protocol</td><td>Universal tool integration (30+ services)</td></tr>
+</tbody></table>
+<hr/>
+<h1 id="3-architecture-flow-diagrams">3. Architecture Flow Diagrams</h1>
+<h2 id="31-end-to-end-autonomous-flow">3.1 End-to-End Autonomous Flow</h2>
+<div class="diagram">
+<div class="imgwrap"><div class="diagram-placeholder">[Diagram removed in public portfolio version — available on request]</div></div>
+<details><summary>Show Mermaid source</summary>
+<pre><code>sequenceDiagram participant U as 👤 User/CI/Email participant I as 🪝 Ingestion participant T as 👥 Session Mgr participant Z as 🌐 Discovery participant C as 🧠 Orchestrator participant G as 🧪 Test Gen participant E as ⚡ Execution participant F as 🧪 Triage participant B as 🐞 Bug Report participant M as 🗄️ Memory participant R as 📄 Report U-&gt;&gt;I: Trigger (PR/Email/NL/Cron) I-&gt;&gt;T: Route to tenant + env T-&gt;&gt;Z: URL + credentials Z-&gt;&gt;C: Site model + API surface C-&gt;&gt;G: Generate test suite G-&gt;&gt;E: 150 tests across platforms E-&gt;&gt;F: 12 failures detected F-&gt;&gt;M: Match known bugs F-&gt;&gt;F: Classify: 4 bugs, 3 flakes, 2 env, 3 stale F-&gt;&gt;B: File 4 real bugs (deduped) E-&gt;&gt;M: Store results + patterns E-&gt;&gt;R: Dashboard + PDF + Slack + Release Gate</code></pre></details>
+</div>
+<h2 id="32-multi-environment-parallel-execution">3.2 Multi-Environment Parallel Execution</h2>
+<div class="diagram">
+<div class="imgwrap"><div class="diagram-placeholder">[Diagram removed in public portfolio version — available on request]</div></div>
+<details><summary>Show Mermaid source</summary>
+<pre><code>graph LR subgraph Users A[&quot;Person A: SIT&quot;] B[&quot;Person B: UAT+PROD&quot;] C[&quot;CI: UAT Smoke&quot;] end subgraph Envs SIT[&quot;SIT 🟢 Full&quot;] UAT[&quot;UAT 🟡 Controlled&quot;] PROD[&quot;PROD 🔴 Read-Only&quot;] end A--&gt;SIT B--&gt;UAT B--&gt;PROD C--&gt;UAT</code></pre></details>
+</div>
+<h2 id="33-email-auto-rca-pipeline">3.3 Email → Auto-RCA Pipeline</h2>
+<div class="diagram">
+<div class="imgwrap"><div class="diagram-placeholder">[Diagram removed in public portfolio version — available on request]</div></div>
+<details><summary>Show Mermaid source</summary>
+<pre><code>sequenceDiagram participant EM as 📧 Email participant EP as 🪝 Parser participant RE as 🔎 Reproducer participant AN as 🧠 RCA participant DB as 🗄️ DB/Logs participant RP as 📄 Report EM-&gt;&gt;EP: Failure alert EP-&gt;&gt;RE: Reproduce RE-&gt;&gt;AN: Confirmed AN-&gt;&gt;DB: Query DB + logs DB-&gt;&gt;AN: Root cause found AN-&gt;&gt;RP: RCA report + bug filed</code></pre></details>
+</div>
+<h2 id="34-cross-platform-testing-flow">3.4 Cross-Platform Testing Flow</h2>
+<div class="diagram">
+<div class="imgwrap"><div class="diagram-placeholder">[Diagram removed in public portfolio version — available on request]</div></div>
+<details><summary>Show Mermaid source</summary>
+<pre><code>graph TB W[&quot;Web URL&quot;]--&gt;WT[&quot;Web Tests&quot;] MS[&quot;M-Site URL&quot;]--&gt;MT[&quot;M-Site Tests&quot;] APP[&quot;App SDK&quot;]--&gt;AT[&quot;App Tests&quot;] WT &amp; MT &amp; AT --&gt; PC[&quot;Parity Check&quot;] PC--&gt;RPT[&quot;Parity Score + Bug List&quot;]</code></pre></details>
+</div>
+<h2 id="35-cognitive-agent-orchestration">3.5 Cognitive Agent Orchestration</h2>
+<div class="diagram">
+<div class="imgwrap"><div class="diagram-placeholder">[Diagram removed in public portfolio version — available on request]</div></div>
+<details><summary>Show Mermaid source</summary>
+<pre><code>graph TB AO[&quot;🎯 Orchestrator&quot;] subgraph Plan TS[&quot;Strategy&quot;] TC[&quot;TC Author&quot;] end subgraph Gen TG[&quot;TestGen&quot;] DB2[&quot;Dashboard&quot;] end subgraph Exec EX[&quot;Explore&quot;] EV[&quot;Event&quot;] BA[&quot;Banner&quot;] PA[&quot;Parity&quot;] end subgraph Post FT[&quot;Triage&quot;] SH[&quot;Self-Heal&quot;] RC[&quot;RCA&quot;] BR[&quot;Bug Report&quot;] end subgraph Learn KC[&quot;Curator&quot;] WE[&quot;Workbook&quot;] end AO--&gt;TS &amp; TC TS &amp; TC--&gt;TG AO--&gt;DB2 TG--&gt;EX &amp; EV &amp; BA &amp; PA EX &amp; EV &amp; BA &amp; PA--&gt;FT FT--&gt;SH &amp; RC &amp; BR SH &amp; RC &amp; BR--&gt;KC--&gt;WE--&gt;AO</code></pre></details>
+</div>
+<h2 id="36-plugin-extensibility-architecture">3.6 Plugin &amp; Extensibility Architecture</h2>
+<div class="diagram">
+<div class="imgwrap"><div class="diagram-placeholder">[Diagram removed in public portfolio version — available on request]</div></div>
+<details><summary>Show Mermaid source</summary>
+<pre><code>graph TB subgraph Core NL[&quot;NL Task Engine&quot;]--&gt;OR[&quot;Orchestrator&quot;]--&gt;PR[&quot;Primitives&quot;] end subgraph Plugins PW[&quot;Playwright&quot;] AP[&quot;Appium&quot;] JR[&quot;Jira&quot;] AD[&quot;Azure DevOps&quot;] end subgraph MCP2[&quot;MCP&quot;] SL[&quot;Slack&quot;] GH[&quot;GitHub&quot;] M3[&quot;M365&quot;] FG[&quot;Figma&quot;] end subgraph Future F1[&quot;Security&quot;] F2[&quot;Accessibility&quot;] end PR--&gt;Plugins &amp; MCP2 &amp; Future</code></pre></details>
+</div>
+<h2 id="37-regression-workbook-intelligence">3.7 Regression Workbook Intelligence</h2>
+<div class="diagram">
+<div class="imgwrap"><div class="diagram-placeholder">[Diagram removed in public portfolio version — available on request]</div></div>
+<details><summary>Show Mermaid source</summary>
+<pre><code>graph LR OD[&quot;OneDrive&quot;]--&gt;WP[&quot;Parser&quot;]--&gt;TC2[&quot;Steps→Code&quot;]--&gt;EX[&quot;Execute&quot;] EX--&gt;SD[&quot;Stale Detect&quot;]--&gt;RW[&quot;Rewrite&quot;]--&gt;UP[&quot;Updated Workbook&quot;]--&gt;SYNC[&quot;Sync Back&quot;]</code></pre></details>
+</div>
+<h2 id="38-ado-ticket-lifecycle-intelligence-new-v5">3.8 ADO Ticket Lifecycle Intelligence ✨NEW v5</h2>
+<div class="diagram">
+<div class="imgwrap"><div class="diagram-placeholder">[Diagram removed in public portfolio version — available on request]</div></div>
+<details><summary>Show Mermaid source</summary>
+<pre><code>sequenceDiagram participant ADO as 🧾 Azure DevOps participant AG as 🧠 Agent participant FIG as 🎨 Figma MCP participant EX as ⚡ Execution participant BUG as 🪲 Bug Board Note over ADO,BUG: TICKET INGESTION ADO-&gt;&gt;AG: Story #XXXXX → In Progress AG-&gt;&gt;AG: Parse: 7 ACs, B2B/B2C, P1 AG-&gt;&gt;FIG: Fetch design specs FIG-&gt;&gt;AG: Screen flows + components Note over ADO,BUG: DISCUSSION INTELLIGENCE AG-&gt;&gt;ADO: Fetch all comments AG-&gt;&gt;AG: &quot;descope AC-2&quot; → SCOPE_CHANGE AG-&gt;&gt;AG: &quot;AC-5,6 Phase 2&quot; → PHASED AG-&gt;&gt;AG: Scope: Active(1,3,4,7) Descoped(2) Phased(5,6) Note over ADO,BUG: CONTEXTUAL TESTING AG-&gt;&gt;EX: Tests for ACTIVE ACs only EX-&gt;&gt;EX: Verify DESCOPED items absent AG-&gt;&gt;ADO: Post results + file bugs + add tags Note over ADO,BUG: LIFECYCLE MONITORING ADO-&gt;&gt;AG: Sprint N starts AG-&gt;&gt;EX: Auto-activate AC-2 + Phase 1 regression ADO-&gt;&gt;AG: Phase 2 deployed AG-&gt;&gt;EX: Activate AC-5,6 + full regression</code></pre></details>
+</div>
+<h2 id="39-cross-bug-awareness-system-new-v5">3.9 Cross-Bug Awareness System ✨NEW v5</h2>
+<div class="diagram">
+<div class="imgwrap"><div class="diagram-placeholder">[Diagram removed in public portfolio version — available on request]</div></div>
+<details><summary>Show Mermaid source</summary>
+<pre><code>sequenceDiagram participant BB as 🪲 Bug Board participant BR as 📄 Bug Registry participant PA as 🔎 Pre-Analyzer participant EX as ⚡ Execution participant RM as 🎯 Bug Matcher participant RP as 🧾 Reporter Note over BB,RP: BUG SYNC BB-&gt;&gt;BR: Index ALL bugs (vector embeddings) BB-&gt;&gt;BR: Real-time webhook sync Note over BB,RP: PRE-EXECUTION PA-&gt;&gt;BR: Cross-ref tests with known bugs PA-&gt;&gt;PA: Tag: CLEAR/AT_RISK/BLOCKER Note over BB,RP: RUNTIME MATCHING EX-&gt;&gt;RM: Test TC-050 FAILS RM-&gt;&gt;RM: Signature:87% → Vector:92% → Repro:97% RM-&gt;&gt;EX: KNOWN BUG #XXXXX. No duplicate! Note over BB,RP: CASCADE + LIFECYCLE EX-&gt;&gt;EX: Skip 3 dependent → BLOCKED BB-&gt;&gt;BR: Bug #XXXXX Resolved BR-&gt;&gt;EX: Auto-retest 4 blocked → all PASS EX-&gt;&gt;RP: &quot;Verified fixed&quot;</code></pre></details>
+</div>
+<h1 id="4-all-16-use-cases">4. All 16 Use Cases</h1>
+<h2 id="41-use-case-index">4.1 Use Case Index</h2>
+<table>
+<thead><tr><th>#</th><th>Use Case</th><th>Ver</th><th>Complexity</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>Zero-Knowledge Site Discovery &amp; Testing</td><td>v2</td><td>■■■■■</td></tr>
+<tr><td>2</td><td>Location-Aware Service Availability (Pincode)</td><td>v2</td><td>■■■■□</td></tr>
+<tr><td>3</td><td>Zero-Price / OOS Product Actionability Audit</td><td>v2</td><td>■■■■□</td></tr>
+<tr><td>4</td><td>Universal Bug Tracking (Any Board)</td><td>v2</td><td>■■■□□</td></tr>
+<tr><td>5</td><td>Multi-Environment &amp; Multi-Tenant Execution</td><td>v3</td><td>■■■■■</td></tr>
+<tr><td>6</td><td>Email-Driven Failure Intake &amp; Auto-RCA</td><td>v3</td><td>■■■■■</td></tr>
+<tr><td>7</td><td>Deep System Access (DB + DevTools + Logs)</td><td>v3</td><td>■■■■□</td></tr>
+<tr><td>8</td><td>Regression Workbook Intelligence &amp; Evolution</td><td>v3</td><td>■■■■□</td></tr>
+<tr><td>9</td><td>Future-Proof Plugin Extensibility</td><td>v3</td><td>■■■■■</td></tr>
+<tr><td>10</td><td>Cross-Platform: Web + M-Site + Native App</td><td>v4</td><td>■■■■■</td></tr>
+<tr><td>11</td><td>Analytics Event Validation &amp; Tracking Audit</td><td>v4</td><td>■■■■□</td></tr>
+<tr><td>12</td><td>Banner, Ad &amp; Promotional Content Testing</td><td>v4</td><td>■■■□□</td></tr>
+<tr><td>13</td><td>Intelligent Test Case Sheet Generation</td><td>v4</td><td>■■■■□</td></tr>
+<tr><td>14</td><td>Custom Dashboard Builder On-Demand</td><td>v4</td><td>■■■□□</td></tr>
+<tr><td>15</td><td><strong>ADO Ticket Intelligence &amp; Contextual Testing</strong></td><td><strong>v5</strong> ✨</td><td><strong>■■■■■</strong></td></tr>
+<tr><td>16</td><td><strong>Cross-Bug Awareness &amp; Infinite Adaptability</strong></td><td><strong>v5</strong> ✨</td><td><strong>■■■■■</strong></td></tr>
+</tbody></table>
+<h2 id="42-cases-13-core-discovery-validation">4.2 Cases 1–3: Core Discovery &amp; Validation</h2>
+<h3 id="case-1-zero-knowledge-site-discovery">Case 1: Zero-Knowledge Site Discovery</h3>
+<blockquote><strong>Prompt:</strong> &quot;Here&#x27;s https://example.com — user@example.com / ********. Test it.&quot;</blockquote>
+<table>
+<thead><tr><th>Phase</th><th>Actions</th></tr></thead>
+<tbody>
+<tr><td>Auth</td><td>Detect login type → auto-fill → capture tokens → re-auth setup</td></tr>
+<tr><td>Discovery</td><td>Crawl all URLs → site graph → classify pages → screenshot baselines → intercept APIs</td></tr>
+<tr><td>Intelligence</td><td>DOM parse → components → framework detection → element taxonomy</td></tr>
+<tr><td>Test Gen</td><td>LLM → critical paths + edge cases + cross-browser matrix</td></tr>
+<tr><td>Execute</td><td>Parallel → failures refine model → persistent site model (10× faster next run)</td></tr>
+</tbody></table>
+<h3 id="case-2-pincode-service-availability">Case 2: Pincode Service Availability</h3>
+<blockquote><strong>Prompt:</strong> &quot;Check pincode 400001 for quick delivery. For 845401, it should NOT show.&quot;</blockquote>
+<p>Positive (serviceable): badge, filter, ETA, checkout option. Negative (non-serviceable): NO badge/filter/ETA across ALL verticals. Deep crawl for leakage in recommendations, banners, carousels.</p>
+<h3 id="case-3-oos-product-actionability-audit">Case 3: OOS Product Actionability Audit</h3>
+<blockquote><strong>Prompt:</strong> &quot;Find products with no price. They should NOT be addable from anywhere.&quot;</blockquote>
+<p>Surfaces: PLP, PDP, Cart (API injection), Wishlist, MyList, Recommendations, Search, Banners, Deep Links. Force-click disabled buttons. Direct POST to <code>/cart/add</code> must return 4xx.</p>
+<h2 id="43-cases-49-enterprise-capabilities">4.3 Cases 4–9: Enterprise Capabilities</h2>
+<table>
+<thead><tr><th>Case</th><th>Summary</th></tr></thead>
+<tbody>
+<tr><td><strong>4: Universal Bug Tracking</strong></td><td>Auto-detect ADO/Jira/Linear/GitHub. LLM schema adaptation. Dedup. Lifecycle management. Plugin architecture.</td></tr>
+<tr><td><strong>5: Multi-Environment</strong></td><td>SIT/UAT/PROD isolated. Per-env queues. PROD=read-only. Conflict detection. Cross-env comparison.</td></tr>
+<tr><td><strong>6: Email Auto-RCA</strong></td><td>Email→Parse→Reproduce→Isolate (UI/API/DB/Infra/Deploy)→Solution report→Monitor fix.</td></tr>
+<tr><td><strong>7: Deep System Access</strong></td><td>Read-only DB + CDP + Console + Logs. Trilateral: UI=API=DB validation.</td></tr>
+<tr><td><strong>8: Workbook Intelligence</strong></td><td>Parse Excel→Convert→Execute→Stale detect→Rewrite→Sync with versioning.</td></tr>
+<tr><td><strong>9: Extensibility</strong></td><td>Plugin SDK (4 interfaces) + MCP + NL Task Engine + continuous learning.</td></tr>
+</tbody></table>
+<h2 id="44-cases-1014-advanced-capabilities">4.4 Cases 10–14: Advanced Capabilities</h2>
+<table>
+<thead><tr><th>Case</th><th>Summary</th></tr></thead>
+<tbody>
+<tr><td><strong>10: Cross-Platform</strong></td><td>Web+M-Site+App parallel. Appium real devices. Parity detector: by-design vs bug.</td></tr>
+<tr><td><strong>11: Event Validation</strong></td><td>GA4/Segment/Mixpanel intercept. Spec validation. Funnel integrity. Zero-spec mode.</td></tr>
+<tr><td><strong>12: Banner Testing</strong></td><td>Discovery, links, personalization, A/B, CLS, GDPR consent.</td></tr>
+<tr><td><strong>13: Test Case Gen</strong></td><td>Feature discovery→Heuristics→Interaction mapping→Multi-sheet Excel.</td></tr>
+<tr><td><strong>14: Dashboards</strong></td><td>NL→React+Recharts. Presets for QA Lead/PM/CTO. Real-time + PDF.</td></tr>
+</tbody></table>
+<h2 id="45-case-15-ado-ticket-intelligence-contextual-testing-new">4.5 Case 15: ADO Ticket Intelligence &amp; Contextual Testing ✨NEW</h2>
+<blockquote><strong>Real Example:</strong> Azure DevOps Story — &quot;Select Delivery Option for Quick/Schedule Delivery&quot; — E-commerce mobile app (example)</blockquote>
+<h3 id="what-the-agent-extracts">What the Agent Extracts</h3>
+<table>
+<thead><tr><th>Data Point</th><th>Extracted</th></tr></thead>
+<tbody>
+<tr><td>Title + State</td><td>&quot;Select Delivery Option...&quot; — In Progress, P1</td></tr>
+<tr><td>Description</td><td>WHY/WHAT/HOW parsed into structured understanding</td></tr>
+<tr><td>7 Acceptance Criteria</td><td>Each tagged: testable, type (functional/visual/config)</td></tr>
+<tr><td>Figma Link</td><td>Fetched via Figma MCP → screen flows, component specs</td></tr>
+<tr><td>PRD Link</td><td>PowerPoint parsed → business rules, edge cases</td></tr>
+<tr><td>Channels</td><td>B2B + B2C → tested separately</td></tr>
+<tr><td>Child Items</td><td>#XXXXX fetched for context</td></tr>
+<tr><td>Discussion</td><td>ALL comments classified for scope changes</td></tr>
+</tbody></table>
+<h3 id="discussion-intelligence">Discussion Intelligence</h3>
+<table>
+<thead><tr><th>Comment</th><th>Classification</th><th>Agent Action</th></tr></thead>
+<tbody>
+<tr><td>&quot;Descope AC-2 for Sprint N&quot;</td><td>SCOPE_CHANGE</td><td>AC-2 → DESCOPED. Queued for Sprint N auto-activation.</td></tr>
+<tr><td>&quot;AC-5,6 in Phase 2&quot;</td><td>PHASED</td><td>AC-5,6 → PHASED. Auto-activate on Phase 2 deploy.</td></tr>
+<tr><td>&quot;AC-7 unclear: hide or collapse?&quot;</td><td>AMBIGUITY</td><td>Both interpretations generated. Flagged for clarification.</td></tr>
+<tr><td>&quot;Disable in UAT temporarily&quot;</td><td>CONFIG_CHANGE</td><td>UAT: switch to NEGATIVE testing (verify hidden).</td></tr>
+<tr><td>&quot;Bug in search — ignore AC-5 failures&quot;</td><td>KNOWN_BLOCKER</td><td>AC-5 → BLOCKED. Link to bug. No duplicate.</td></tr>
+</tbody></table>
+<h3 id="dynamic-scope-model">Dynamic Scope Model</h3>
+<pre><code>{ &quot;work_item_id&quot;: XXXXX, &quot;sprint&quot;: &quot;N&quot;, &quot;scope&quot;: { &quot;ACTIVE&quot;: [&quot;AC-1&quot;, &quot;AC-3&quot;, &quot;AC-4&quot;, &quot;AC-7&quot;], &quot;DESCOPED&quot;: [&quot;AC-2&quot;], &quot;PHASED&quot;: [&quot;AC-5&quot;, &quot;AC-6&quot;] }, &quot;reactivation_triggers&quot;: { &quot;AC-2&quot;: &quot;Sprint N start OR child #XXXXX → Active&quot;, &quot;AC-5,6&quot;: &quot;Phase 2 deploy detected&quot; }, &quot;lifecycle_handlers&quot;: { &quot;feature_disabled&quot;: &quot;Negative tests + regression&quot;, &quot;feature_reenabled&quot;: &quot;Full positive + regression&quot;, &quot;phase2_deploy&quot;: &quot;Activate AC-5,6 + full regression&quot;, &quot;feature_removed&quot;: &quot;Verify absent + regression + archive&quot; }
+}</code></pre>
+<h3 id="test-suite-structure">Test Suite Structure</h3>
+<pre><code>Sprint N — ACTIVE (Phase 1): AC-1: TC-001 to TC-006 (serviceable/non-serviceable/B2B/B2C) AC-3: TC-010 to TC-013 (config on/off/change) AC-4: TC-020 to TC-023 (Quick↔Schedule transition) AC-7: TC-030 to TC-032 (tabs hide/show on scroll) DESCOPED — Sprint N: AC-2: TC-007 to TC-009 (forced location) ↪ Auto-activates when Sprint N starts PHASED — Phase 2: AC-5: TC-040, TC-041 (search box message) AC-6: TC-045, TC-046 (search suggestions) ↪ Auto-activates + full regression when Phase 2 deploys</code></pre>
+<h3 id="lifecycle-events">Lifecycle Events</h3>
+<table>
+<thead><tr><th>Event</th><th>Agent Response</th></tr></thead>
+<tbody>
+<tr><td>Deploy to SIT</td><td>Run active tests + verify descoped absent + post to ADO</td></tr>
+<tr><td>Feature disabled UAT</td><td>Switch to negative tests + regression on surrounding</td></tr>
+<tr><td>Feature re-enabled</td><td>Full positive suite + regression</td></tr>
+<tr><td>Sprint N starts</td><td>Auto-activate AC-2 + Phase 1 regression</td></tr>
+<tr><td>Phase 2 deployed</td><td>Activate AC-5,6 + full regression (P1+AC-2+P2)</td></tr>
+<tr><td>Feature removed</td><td>Verify absent + full regression + archive tests</td></tr>
+</tbody></table>
+<h3 id="blast-radius">Blast Radius</h3>
+<pre><code>Story #XXXXX → Quick/Schedule pop-up
+├─ Homepage rendering → regression
+├─ Catalog filtering → regression
+├─ Search (Phase 2) → regression
+├─ Location/Pincode → regression
+├─ Config system → regression
+└─ Scroll behavior → regression</code></pre>
+<h3 id="ado-api-integration">ADO API Integration</h3>
+<table>
+<thead><tr><th>Direction</th><th>APIs</th></tr></thead>
+<tbody>
+<tr><td>READ</td><td>GET <code>/wit/workitems/{id}</code>, <code>/comments</code>, <code>/revisions</code>, <code>/relations</code>, WIQL</td></tr>
+<tr><td>WRITE</td><td>POST bugs (child), POST comments, PATCH tags, Update custom fields</td></tr>
+</tbody></table>
+<h2 id="46-case-16-cross-bug-awareness-infinite-adaptability-new">4.6 Case 16: Cross-Bug Awareness &amp; Infinite Adaptability ✨NEW</h2>
+<blockquote><strong>Problem:</strong> Bug #XXXXX in Cart blocks Quick Delivery testing. Dumb agent files duplicate. THIS agent matches to #XXXXX, marks test as BLOCKED, skips dependents, auto-retests on fix.</blockquote>
+<h3 id="6-layer-bug-awareness-system">6-Layer Bug Awareness System</h3>
+<table>
+<thead><tr><th>Layer</th><th>Name</th><th>Function</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>Bug Registry &amp; Live Sync</td><td>Index ALL open bugs with vector embeddings. Real-time webhook sync.</td></tr>
+<tr><td>2</td><td>Pre-Execution Analysis</td><td>Map tests→modules→cross-ref known bugs→tag CLEAR/AT_RISK/BLOCKER</td></tr>
+<tr><td>3</td><td>Runtime Bug Matching</td><td>3-stage (&lt;2s): Signature(87%) → Vector(92%) → Repro(97%)</td></tr>
+<tr><td>4</td><td>Cascade Intelligence</td><td>Known bug hit → skip dependent tests → continue unrelated</td></tr>
+<tr><td>5</td><td>Lifecycle Tracking</td><td>Bug fixed → auto-retest. Regresses → reopen + re-block.</td></tr>
+<tr><td>6</td><td>Unknown Bug Discovery</td><td>New failure → probe feature-specific vs module-level → correct attribution</td></tr>
+</tbody></table>
+<h3 id="runtime-matching-example">Runtime Matching Example</h3>
+<pre><code>Test TC-050 fails: &quot;Expected ₹499, got ₹472.53&quot; MATCH 1 — SIGNATURE: {module:cart, assertion:total_mismatch} → Bug #XXXXX → 87%
+MATCH 2 — VECTOR: &quot;cart total wrong after coupon&quot; → similarity 0.92 → 92%
+MATCH 3 — REPRO: steps functionally identical → 97% VERDICT: KNOWN BUG #XXXXX → BLOCKED (not failed) → no duplicate filed</code></pre>
+<h3 id="cascade-skip">Cascade Skip</h3>
+<pre><code>TC-051: Cart→Checkout → ✗ BLOCKED (same cart bug)
+TC-052: Cart→Qty→Checkout → ✗ BLOCKED
+TC-055: Coupon→Checkout → ✗ BLOCKED (exact #XXXXX)
+TC-060: Cart→Remove → ✓ NOT BLOCKED (no checkout)
+TC-070: Tab switching → ✓ NOT BLOCKED (no cart) Report: 20 tests | 13 Pass | 2 Fail (new) | 4 Blocked (#XXXXX) | 1 Skip</code></pre>
+<h3 id="bug-lifecycle">Bug Lifecycle</h3>
+<table>
+<thead><tr><th>Event</th><th>Action</th></tr></thead>
+<tbody>
+<tr><td>#XXXXX Resolved</td><td>Auto-retest 4 blocked → all pass → &quot;Verified fixed&quot;</td></tr>
+<tr><td>#XXXXX Regresses</td><td>Regression catches → reopen → re-block tests</td></tr>
+<tr><td>New bug in Search</td><td>Instantly indexed → check impact on all suites</td></tr>
+</tbody></table>
+<h3 id="unknown-bug-discovery">Unknown Bug Discovery</h3>
+<pre><code>TC-065 fails: qty=10 but subtotal=price×1 Agent: 1) No match → possibly NEW 2) Test standard product → same bug → CART bug, not Quick Delivery 3) No cart commits → pre-existing 4) File: &quot;Cart subtotal wrong&quot; → Area: Cart (correct attribution) 5) Blast radius: checkout also wrong → P1 6) Payment check: backend correct → UX bug only</code></pre>
+<h3 id="5-meta-principles-handles-anything-new">5 Meta-Principles (Handles &quot;Anything New&quot;)</h3>
+<table>
+<thead><tr><th>Principle</th><th>Why</th></tr></thead>
+<tbody>
+<tr><td>LLM Reasoning</td><td>Thinks, doesn&#x27;t follow scripts. New scenario = new reasoning.</td></tr>
+<tr><td>Graph Knowledge</td><td>Every relationship mapped. Impact analysis automatic.</td></tr>
+<tr><td>Pattern Memory</td><td>Smarter every run. Seen-before = instant solution.</td></tr>
+<tr><td>Plugin Extensibility</td><td>New capability = plugin. Zero core changes.</td></tr>
+<tr><td>Natural Language</td><td>Any English task → executable primitives.</td></tr>
+</tbody></table>
+<h3 id="future-scenarios-already-handled">Future Scenarios Already Handled</h3>
+<table>
+<thead><tr><th>Scenario</th><th>How</th></tr></thead>
+<tbody>
+<tr><td>🔁 Circular dependencies</td><td>Test in isolation with mocks</td></tr>
+<tr><td>🧟 Zombie bugs</td><td>Regression catches, reopens</td></tr>
+<tr><td>🧬 Mutation bugs</td><td>Detects new failure after fix</td></tr>
+<tr><td>🎲 Intermittent</td><td>Run 10×, report failure rate</td></tr>
+<tr><td>🌍 Env-specific</td><td>Cross-env diff, identify build</td></tr>
+<tr><td>📱 Platform-specific</td><td>Parity check, identify viewport</td></tr>
+<tr><td>🔌 Third-party</td><td>Distinguish external dependency</td></tr>
+<tr><td>⏱️ Time-sensitive</td><td>Mock clock, find timezone errors</td></tr>
+</tbody></table>
+<hr/>
+<h1 id="5-cognitive-agents-deep-dive">5. Cognitive Agents Deep Dive</h1>
+<h2 id="51-orchestration-model">5.1 Orchestration Model</h2>
+<pre><code>User Prompt → Orchestrator → Task DAG → Agent Dispatch | ┌───────────┬────────────┬───────────┬────────────┬───────────┐ ▼ ▼ ▼ ▼ ▼
+Planning Generation Execution Post-Exec Learning
+Strategy TestGen Explore Triage Curator
+TC Author Dashboard Event Self-Heal Workbook Banner Parity RCA BugReport</code></pre>
+<p><strong>Communication:</strong> <code>{ agent_id, task_id, status, payload, confidence }</code> — real-time streaming. <strong>Parallelism:</strong> Independent = concurrent. Dependent = wait but process partial results.</p>
+<h2 id="52-all-15-agent-specs">5.2 All 15 Agent Specs</h2>
+<table>
+<thead><tr><th>#</th><th>Agent</th><th>Type</th><th>LLM</th><th>Key Capability</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>Orchestrator</td><td>Controller</td><td>Sonnet 4</td><td>DAG planning, routing, dependencies</td></tr>
+<tr><td>2</td><td>Test Strategy</td><td>Planner</td><td>Sonnet 4</td><td>Risk-based: what, depth, technique</td></tr>
+<tr><td>3</td><td>Test Generation</td><td>Generator</td><td>Sonnet 4</td><td>LLM→Playwright/Pytest + assertions</td></tr>
+<tr><td>4</td><td>Failure Triage</td><td>Analyzer</td><td>Haiku 4.5</td><td>5-way classify + cross-bug match</td></tr>
+<tr><td>5</td><td>Self-Healing</td><td>Repairer</td><td>Sonnet 4</td><td>Fix selectors, waits. Git PR</td></tr>
+<tr><td>6</td><td>Exploration</td><td>Discoverer</td><td>Haiku 4.5</td><td>Monkey, property-based, unknowns</td></tr>
+<tr><td>7</td><td>RCA</td><td>Investigator</td><td>Sonnet 4</td><td>UI→API→DB→Infra→Deploy</td></tr>
+<tr><td>8</td><td>Knowledge Curator</td><td>Librarian</td><td>Haiku 4.5</td><td>Index, prune, evolve heuristics</td></tr>
+<tr><td>9</td><td>Bug Reporter</td><td>Reporter</td><td>Sonnet 4</td><td>Dedup, schema adapt, evidence</td></tr>
+<tr><td>10</td><td>Workbook Evolution</td><td>Maintainer</td><td>Sonnet 4</td><td>Stale detect, rewrite, sync</td></tr>
+<tr><td>11</td><td>Event Auditor</td><td>Validator</td><td>Haiku 4.5</td><td>GA4/Segment, funnel integrity</td></tr>
+<tr><td>12</td><td>Banner Auditor</td><td>Validator</td><td>Haiku 4.5</td><td>Ads, links, personalization</td></tr>
+<tr><td>13</td><td>Parity Checker</td><td>Comparator</td><td>Sonnet 4</td><td>Web vs M-Site vs App</td></tr>
+<tr><td>14</td><td>Test Case Author</td><td>Generator</td><td>Sonnet 4</td><td>Multi-sheet, interaction analysis</td></tr>
+<tr><td>15</td><td>Dashboard Builder</td><td>Generator</td><td>Sonnet 4</td><td>NL→React+Recharts</td></tr>
+</tbody></table>
+<hr/>
+<h1 id="6-security-governance">6. Security &amp; Governance</h1>
+<h2 id="61-environment-security">6.1 Environment Security</h2>
+<table>
+<thead><tr><th>Aspect</th><th>SIT 🟢</th><th>UAT 🟡</th><th>PROD 🔴</th></tr></thead>
+<tbody>
+<tr><td>Data Access</td><td>Full read/write</td><td>Controlled</td><td><strong>Read-only</strong></td></tr>
+<tr><td>Test Data</td><td>Generate freely</td><td>Seeded data</td><td>Observe only</td></tr>
+<tr><td>Destructive</td><td>✓ Permitted</td><td>⚠ Limited</td><td>✗ Blocked</td></tr>
+<tr><td>Approvals</td><td>None</td><td>Bulk ops</td><td><strong>Every action</strong></td></tr>
+</tbody></table>
+<h2 id="62-data-security">6.2 Data Security</h2>
+<ul>
+<li>Credentials: Vault (AES-256, TLS 1.3, auto-rotation)</li>
+<li>PII: Auto-redacted in screenshots, logs, reports</li>
+<li>DB: Read-only, 30s timeout, 10K rows, no DDL</li>
+<li>Audit: Every decision logged. SOC 2 ready.</li>
+</ul>
+<h2 id="63-cost-control">6.3 Cost Control</h2>
+<table>
+<thead><tr><th>Limit</th><th>Default</th></tr></thead>
+<tbody>
+<tr><td>LLM tokens/run</td><td>500K (~$1.50)</td></tr>
+<tr><td>LLM tokens/day</td><td>10M</td></tr>
+<tr><td>Parallel browsers</td><td>20/env</td></tr>
+<tr><td>Max tests/run</td><td>500</td></tr>
+<tr><td>DB query timeout</td><td>30s</td></tr>
+</tbody></table>
+<hr/>
+<h1 id="7-deployment-roadmap">7. Deployment &amp; Roadmap</h1>
+<h2 id="71-kubernetes-architecture">7.1 Kubernetes Architecture</h2>
+<pre><code>┌───────────────────────────────────────────────┐
+│ KUBERNETES CLUSTER │
+│ │
+│ ┌─────────────────────────────────────────┐ │
+│ │ AGENT WORKERS (Autoscale) │ │
+│ │ Orchestrator | Strategy | TestGen │ │
+│ │ Triage | RCA | Bug Matcher │ │
+│ └─────────────────────────────────────────┘ │
+│ │
+│ ┌─────────────────────────────────────────┐ │
+│ │ TEST RUNNERS (Autoscale) │ │
+│ │ Playwright Chrome/Firefox | Appium │ │
+│ │ Pytest API | k6 Perf │ │
+│ └─────────────────────────────────────────┘ │
+│ │
+│ DATA: PostgreSQL | Qdrant | Neo4j │
+│ INFRA: Redis | Kafka | Temporal | S3 │
+└───────────────────────────────────────────────┘</code></pre>
+<h2 id="72-phased-roadmap">7.2 Phased Roadmap</h2>
+<table>
+<thead><tr><th>Phase</th><th>Weeks</th><th>Deliverable</th><th>Cases</th></tr></thead>
+<tbody>
+<tr><td>1: Foundation</td><td>8</td><td>Discovery + basic tests</td><td>1</td></tr>
+<tr><td>2: Intelligence</td><td>8</td><td>Triage + heal + bugs</td><td>1–4</td></tr>
+<tr><td>3: Enterprise</td><td>8</td><td>Multitenant + RCA</td><td>1–7</td></tr>
+<tr><td>4: Cross-Platform</td><td>8</td><td>Mobile + analytics</td><td>1–12</td></tr>
+<tr><td>5: Intelligence+</td><td>8</td><td>Workbooks + ADO intel</td><td>1–15</td></tr>
+<tr><td>6: Full Platform</td><td>8</td><td>Bug awareness + GA</td><td><strong>1–16</strong></td></tr>
+</tbody></table>
+<blockquote><strong>MVP:</strong> 16 weeks (4 months). <strong>Full Platform:</strong> 48 weeks (12 months).</blockquote>
+<hr/>
+<h1 id="8-api-integration-reference">8. API &amp; Integration Reference</h1>
+<h2 id="81-core-endpoints">8.1 Core Endpoints</h2>
+<table>
+<thead><tr><th>Method</th><th>Endpoint</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td>POST</td><td>/sessions</td><td>Create test session</td></tr>
+<tr><td>POST</td><td>/runs</td><td>Trigger test run</td></tr>
+<tr><td>GET</td><td>/runs/{id}/tests</td><td>Test results</td></tr>
+<tr><td>POST</td><td>/discover</td><td>Site discovery</td></tr>
+<tr><td>POST</td><td>/workbooks/import</td><td>Import workbook</td></tr>
+<tr><td>POST</td><td>/dashboards</td><td>Create from NL</td></tr>
+<tr><td>GET</td><td>/gate/{env}/{build}</td><td>Release gate</td></tr>
+<tr><td>GET</td><td>/bugs/registry</td><td>Bug registry ✨</td></tr>
+<tr><td>GET</td><td>/bugs/{id}/impact</td><td>Blast radius ✨</td></tr>
+<tr><td>POST</td><td>/tickets/{id}/analyze</td><td>ADO analysis ✨</td></tr>
+<tr><td>GET</td><td>/tickets/{id}/scope</td><td>Scope model ✨</td></tr>
+</tbody></table>
+<h2 id="82-mcp-integrations">8.2 MCP Integrations</h2>
+<table>
+<thead><tr><th>Service</th><th>Used For</th></tr></thead>
+<tbody>
+<tr><td>Slack</td><td>Notifications, NL commands</td></tr>
+<tr><td>Microsoft 365</td><td>Email, OneDrive, Teams</td></tr>
+<tr><td>Atlassian</td><td>Jira, Confluence</td></tr>
+<tr><td>Linear / Asana</td><td>Bug tracking, tasks</td></tr>
+<tr><td>GitHub</td><td>PR analysis, auto-fix</td></tr>
+<tr><td>Notion</td><td>Documentation</td></tr>
+<tr><td>Figma</td><td>Design spec analysis ✨</td></tr>
+<tr><td>HubSpot / Intercom</td><td>CRM, support</td></tr>
+<tr><td>monday.com / Box</td><td>PM, files</td></tr>
+</tbody></table>
+<hr/>
+<h1 id="9-glossary-faq">9. Glossary &amp; FAQ</h1>
+<h2 id="glossary">Glossary</h2>
+<table>
+<thead><tr><th>Term</th><th>Definition</th></tr></thead>
+<tbody>
+<tr><td>AST</td><td>Abstract Syntax Tree</td></tr>
+<tr><td>BFS/DFS</td><td>Breadth/Depth First Search</td></tr>
+<tr><td>CDP</td><td>Chrome DevTools Protocol</td></tr>
+<tr><td>DAG</td><td>Directed Acyclic Graph</td></tr>
+<tr><td>MCP</td><td>Model Context Protocol</td></tr>
+<tr><td>PDP/PLP</td><td>Product Detail/Listing Page</td></tr>
+<tr><td>ReAct</td><td>Reason + Act agent pattern</td></tr>
+<tr><td>Bug Registry</td><td>Live-indexed known bugs with embeddings ✨</td></tr>
+<tr><td>Scope Model</td><td>Dynamic active/descoped/phased AC tracking ✨</td></tr>
+<tr><td>Cascade Skip</td><td>Skip tests dependent on known bug ✨</td></tr>
+</tbody></table>
+<h2 id="faq">FAQ</h2>
+<table>
+<thead><tr><th>Question</th><th>Answer</th></tr></thead>
+<tbody>
+<tr><td>Discovery time?</td><td>2–5 min first run, cached after</td></tr>
+<tr><td>Known bug handling?</td><td>6-layer: index→pre-tag→match(&lt;2s)→cascade→auto-retest</td></tr>
+<tr><td>Descoped ACs?</td><td>Comment→descope→queue→auto-activate in future sprint</td></tr>
+<tr><td>Figma support?</td><td>Yes via MCP: flows, components, visual test cases</td></tr>
+<tr><td>Future use cases?</td><td>LLM reasoning + graph + memory + plugins + NL</td></tr>
+<tr><td>Cost per run?</td><td>~$0.60–$1.50 LLM + compute</td></tr>
+<tr><td>On-premise?</td><td>Yes: K8s on EKS/AKS/GKE/bare-metal</td></tr>
+</tbody></table>
+<hr/>
+<blockquote><strong>AI QA Agent v5.0</strong> — Complete Technical Documentation 16 Layers • 120+ Components • 15 Agents • 16 Use Cases • 6-Layer Bug Awareness • 30+ Integrations © 2026 | </blockquote> <div class="footer"> Generated for portfolio review. Diagrams are embedded as scrollable images so nothing "breaks" across pages. </div> </div>
+</div> <script>
+(function buildTOC(){ const tocRoot = document.getElementById("toc"); const headings = Array.from(document.querySelectorAll("#doc h1, #doc h2, #doc h3")); if(!headings.length){ return; } const ul = document.createElement("ul"); let stack = [{level:1, ul}]; headings.forEach(h => { const level = parseInt(h.tagName.substring(1), 10); const li = document.createElement("li"); const a = document.createElement("a"); a.href = "#" + h.id; a.textContent = h.textContent; li.appendChild(a); while(stack.length && level < stack[stack.length-1].level){ stack.pop(); } if(level > stack[stack.length-1].level){ const newUl = document.createElement("ul"); stack[stack.length-1].ul.lastElementChild?.appendChild(newUl); stack.push({level, ul:newUl}); } stack[stack.length-1].ul.appendChild(li); }); tocRoot.appendChild(ul);
+})();
+</script>
+</body>
+</html>
